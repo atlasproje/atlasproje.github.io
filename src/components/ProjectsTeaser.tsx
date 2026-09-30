@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { PageLink } from './PageLink';
 import { useProjects } from '../lib/projects';
 import { Container, Eyebrow, Reveal, Rich } from './ui';
+import { ProjectDemo } from './demo/ProjectDemo';
 
 /** Home page: three selected projects, linking to the full Projects page. */
 export const ProjectsTeaser = () => {
@@ -23,6 +24,10 @@ export const ProjectsTeaser = () => {
             <p className="lede">{t('prj.teaser_sub')}</p>
           </Reveal>
         </div>
+
+        <Reveal className="mx-auto mb-16 max-w-5xl lg:mb-20">
+          <ProjectDemo id="quality-assistant" />
+        </Reveal>
 
         <div className="grid gap-px border border-navy/15 bg-navy/15 lg:grid-cols-3">
           {projects.map((p, idx) => (

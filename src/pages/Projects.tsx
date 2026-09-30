@@ -3,6 +3,7 @@ import { PageLink } from '../components/PageLink';
 import { CtaBand, PageHero } from '../components/Blocks';
 import { Container, Reveal, StarGlyph } from '../components/ui';
 import { useProjects } from '../lib/projects';
+import { DEMO_IDS, ProjectDemo } from '../components/demo/ProjectDemo';
 
 export const Projects = () => {
   const { t } = useLanguage();
@@ -35,7 +36,7 @@ export const Projects = () => {
           <ol className="border-b border-navy/15">
             {projects.map((p) => (
               <li key={p.id} id={p.id} className="scroll-mt-28 border-t border-navy/15">
-                <article className="grid gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
+                <article className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
                   <Reveal className="lg:col-span-4">
                     <p className="eyebrow flex items-center gap-3 text-gold">
                       <span>{p.num}</span>
@@ -68,6 +69,12 @@ export const Projects = () => {
                       ))}
                     </dl>
                   </Reveal>
+
+                  {(DEMO_IDS as readonly string[]).includes(p.id) && (
+                    <Reveal className="lg:col-span-10 lg:col-start-2 lg:mt-4">
+                      <ProjectDemo id={p.id} />
+                    </Reveal>
+                  )}
                 </article>
               </li>
             ))}
