@@ -34,23 +34,23 @@ export function useServices(): Service[] {
       bullets: [t('svc.ds_bullet1'), t('svc.ds_bullet2'), t('svc.ds_bullet3'), t('svc.ds_bullet4')],
     },
     {
-      id: 'mechanical-mep',
-      num: '03',
-      glyph: 'mep',
-      title: t('svc.mep_title'),
-      desc: t('svc.mep_desc'),
-      badge: t('svc.badge_mep'),
-      bullets: [t('svc.mep_bullet1'), t('svc.mep_bullet2'), t('svc.mep_bullet3'), t('svc.mep_bullet4')],
-    },
-    {
       id: 'transformation-training',
-      num: '04',
+      num: '03',
       glyph: 'training',
       title: t('svc.training_title'),
       desc: t('svc.training_desc'),
       badge: t('svc.training_upcoming'),
       upcoming: true,
       bullets: [t('svc.training_bullet1'), t('svc.training_bullet2'), t('svc.training_bullet3'), t('svc.training_bullet4')],
+    },
+    {
+      id: 'mechanical-mep',
+      num: '04',
+      glyph: 'mep',
+      title: t('svc.mep_title'),
+      desc: t('svc.mep_desc'),
+      badge: t('svc.badge_mep'),
+      bullets: [t('svc.mep_bullet1'), t('svc.mep_bullet2'), t('svc.mep_bullet3'), t('svc.mep_bullet4')],
     },
   ];
 }

@@ -130,7 +130,7 @@ export const Services = () => {
       <section id="integrated" className="scroll-mt-20 border-t border-navy/15 bg-sand-light/70 py-24 lg:py-32">
         <Container className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">
-            <Eyebrow n="05">{t('svc.b3_label')}</Eyebrow>
+            <Eyebrow n="05">{t('svc.intg_label')}</Eyebrow>
             <h2 className="display mt-6 text-[clamp(2.3rem,4.4vw,3.8rem)] text-navy">
               <Rich html={t('svc.intg_h')} />
             </h2>

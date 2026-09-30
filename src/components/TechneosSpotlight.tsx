@@ -77,7 +77,7 @@ export const TechneosSpotlight = () => {
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <Reveal>
-              <Eyebrow n="03" dark>
+              <Eyebrow n="04" dark>
                 {t('techneos.label')}
               </Eyebrow>
               <h2 className="display mt-6 text-[clamp(2.4rem,4.8vw,4.2rem)]">

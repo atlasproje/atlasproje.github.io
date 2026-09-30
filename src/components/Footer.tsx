@@ -5,7 +5,7 @@ import { Container, Rich } from './ui';
 import { LOGO_ATLAS } from '../lib/assets';
 import { CONTACT_EMAIL, MAPS_URL } from '../lib/constants';
 
-const SHEET: Record<Page, string> = { home: '01', services: '02', about: '03', contact: '04' };
+const SHEET: Record<Page, string> = { home: '01', services: '02', projects: '03', about: '04', contact: '05' };
 
 export const Footer = ({ currentPage }: { currentPage: Page }) => {
   const { t } = useLanguage();
@@ -13,15 +13,16 @@ export const Footer = ({ currentPage }: { currentPage: Page }) => {
   const pages: { id: Page; label: string }[] = [
     { id: 'home', label: t('nav.home') },
     { id: 'services', label: t('nav.services') },
+    { id: 'projects', label: t('nav.projects') },
     { id: 'about', label: t('nav.about') },
     { id: 'contact', label: t('footer.contact') },
   ];
 
   const services: { section: string; label: string }[] = [
-    { section: 'mechanical-mep', label: t('footer.mech_eng') },
     { section: 'ai-workflows', label: t('footer.sw_dev') },
     { section: 'data-science', label: t('footer.data_sci') },
-    { section: 'integrated', label: t('footer.integrated') },
+    { section: 'transformation-training', label: t('footer.integrated') },
+    { section: 'mechanical-mep', label: t('footer.mech_eng') },
   ];
 
   // Drawing-sheet title block, as found in the corner of every engineering drawing
@@ -29,7 +30,7 @@ export const Footer = ({ currentPage }: { currentPage: Page }) => {
     { k: 'Atlas Proje', v: 'Müşavirlik Mühendislik İnşaat Taahhüt Tic. Ltd. Şti.', wide: true },
     { k: t('footer.drawn'), v: 'İ.Ü. · M.Ü.' },
     { k: t('footer.scale'), v: '1 : 1' },
-    { k: t('footer.sheet'), v: `${SHEET[currentPage]} / 04` },
+    { k: t('footer.sheet'), v: `${SHEET[currentPage]} / 05` },
   ];
 
   return (

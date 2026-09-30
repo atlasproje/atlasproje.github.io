@@ -4,6 +4,7 @@ import { CtaBand } from '../components/Blocks';
 import { Hero } from '../components/Hero';
 import { ServicesIndex } from '../components/ServiceCatalog';
 import { TechneosSpotlight } from '../components/TechneosSpotlight';
+import { ProjectsTeaser } from '../components/ProjectsTeaser';
 import { Container, Reveal, Rich, StarGlyph } from '../components/ui';
 
 const Manifesto = () => {
@@ -41,6 +42,7 @@ export const Home = () => {
     <>
       <Hero />
       <ServicesIndex />
+      <ProjectsTeaser />
       <TechneosSpotlight />
       <Manifesto />
       <CtaBand

@@ -22,7 +22,7 @@ export const About = () => {
   return (
     <>
       <PageHero
-        n="03"
+        n="04"
         crumb={t('bc.about')}
         title={t('about.hero_title')}
         sub={t('about.hero_sub')}

@@ -161,17 +161,17 @@ export const ContactForm = () => {
                 <option value="" disabled>
                   {t('cnt.service_def')}
                 </option>
-                <optgroup label={t('cnt.og_eng')}>
-                  <option value="technical-drawing">{t('cnt.opt_draw')}</option>
-                  <option value="structural-design">{t('cnt.opt_struct')}</option>
-                  <option value="construction-mgmt">{t('cnt.opt_constr')}</option>
-                  <option value="engineering-consulting">{t('cnt.opt_consult')}</option>
-                </optgroup>
                 <optgroup label={t('cnt.og_sw')}>
                   <option value="software-dev">{t('cnt.opt_sw')}</option>
                   <option value="data-science">{t('cnt.opt_data')}</option>
                   <option value="machine-learning">{t('cnt.opt_ml')}</option>
                   <option value="api-integration">{t('cnt.opt_api')}</option>
+                </optgroup>
+                <optgroup label={t('cnt.og_eng')}>
+                  <option value="technical-drawing">{t('cnt.opt_draw')}</option>
+                  <option value="structural-design">{t('cnt.opt_struct')}</option>
+                  <option value="construction-mgmt">{t('cnt.opt_constr')}</option>
+                  <option value="engineering-consulting">{t('cnt.opt_consult')}</option>
                 </optgroup>
                 <optgroup label={t('cnt.og_int')}>
                   <option value="integrated">{t('cnt.opt_int')}</option>

@@ -53,6 +53,7 @@ export const Header = ({ currentPage }: HeaderProps) => {
 
   const navLinks: { id: Page; label: string }[] = [
     { id: 'services', label: t('nav.services') },
+    { id: 'projects', label: t('nav.projects') },
     { id: 'about', label: t('nav.about') },
   ];
 
@@ -145,7 +146,7 @@ export const Header = ({ currentPage }: HeaderProps) => {
         </div>
         <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center px-5 sm:px-8">
           <ol className="space-y-3">
-            {(['home', 'services', 'about', 'contact'] as Page[]).map((id, i) => (
+            {(['home', 'services', 'projects', 'about', 'contact'] as Page[]).map((id, i) => (
               <li
                 key={id}
                 className={`transition-all duration-700 ease-out-soft ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
@@ -159,7 +160,7 @@ export const Header = ({ currentPage }: HeaderProps) => {
                 >
                   <span className="eyebrow text-gold-light">0{i + 1}</span>
                   <span className={`display text-5xl ${currentPage === id ? 'italic text-gold-light' : ''}`}>
-                    {t(id === 'home' ? 'nav.home' : id === 'contact' ? 'bc.contact' : id === 'services' ? 'nav.services' : 'nav.about')}
+                    {t(id === 'home' ? 'nav.home' : id === 'contact' ? 'bc.contact' : id === 'services' ? 'nav.services' : id === 'projects' ? 'nav.projects' : 'nav.about')}
                   </span>
                 </PageLink>
               </li>

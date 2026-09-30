@@ -5,9 +5,10 @@ import { useRoute } from './lib/router';
 import { Home } from './pages/Home';
 import { Services } from './pages/Services';
 import { About } from './pages/About';
+import { Projects } from './pages/Projects';
 import { Contact } from './pages/Contact';
 
-const PAGES = { home: Home, services: Services, about: About, contact: Contact };
+const PAGES = { home: Home, services: Services, projects: Projects, about: About, contact: Contact };
 
 function App() {
   const { page } = useRoute();

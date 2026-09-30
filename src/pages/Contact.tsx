@@ -187,7 +187,7 @@ export const Contact = () => {
   return (
     <>
       <PageHero
-        n="04"
+        n="05"
         crumb={t('bc.contact')}
         title={t('cnt.hero_title')}
         sub={t('cnt.hero_sub')}

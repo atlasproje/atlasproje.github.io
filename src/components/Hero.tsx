@@ -7,8 +7,8 @@ export const Hero = () => {
   const { t } = useLanguage();
 
   const stats = [
-    { value: '18+', label: t('hero.stat1_lbl'), offset: 'lg:mt-0' },
-    { value: '2', label: t('hero.stat2_lbl'), offset: 'lg:mt-10' },
+    { value: '20', label: t('hero.stat1_lbl'), offset: 'lg:mt-0' },
+    { value: '4+', label: t('hero.stat2_lbl'), offset: 'lg:mt-10' },
     { value: '2', label: t('hero.stat3_lbl'), offset: 'lg:mt-4' },
   ];
 
