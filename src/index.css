@@ -244,6 +244,64 @@
   50% { opacity: 0; }
 }
 
+/* ------------------------------------------------------------------
+   Atlas mark — trace-in + sheen loop (header), North Star loop (footer)
+   ------------------------------------------------------------------ */
+.atlas-mark { overflow: visible; }
+.atlas-mark .am-tip,
+.atlas-mark .am-pulse,
+.atlas-mark .am-spin { transform-box: fill-box; transform-origin: center; }
+.atlas-mark .am-band { transform-box: view-box; }
+
+.am-sheen .am-outline {
+  stroke-dasharray: 1 1.01;
+  stroke-dashoffset: 1;
+  animation: am-draw 1.6s cubic-bezier(.65,0,.35,1) .2s forwards, am-out .6s ease 1.8s forwards;
+}
+.am-sheen .am-fill { opacity: 0; animation: am-in .8s ease 1.3s forwards; }
+.am-sheen .am-rev {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: am-draw 1.1s cubic-bezier(.65,0,.35,1) 1.7s forwards;
+}
+.am-sheen .am-band { animation: am-band 7s cubic-bezier(.65,0,.35,1) 3s infinite; }
+.am-sheen .am-tip { opacity: 0; animation: am-tip 7s cubic-bezier(.22,1,.36,1) 3s infinite; }
+
+@keyframes am-draw { to { stroke-dashoffset: 0; } }
+@keyframes am-in { to { opacity: 1; } }
+@keyframes am-out { to { opacity: 0; } }
+@keyframes am-band {
+  0% { transform: translateX(0); }
+  30%, 100% { transform: translateX(880px); }
+}
+@keyframes am-tip {
+  0%, 18% { opacity: 0; transform: scale(0) rotate(-45deg); }
+  24% { opacity: 1; transform: scale(1) rotate(0); }
+  36%, 100% { opacity: 0; transform: scale(.3) rotate(45deg); }
+}
+
+.am-star .am-spin { animation: am-spin 8s linear infinite; }
+.am-star .am-pulse { animation: am-pulse 4s ease-in-out infinite; }
+.am-star .am-halo { opacity: .25; animation: am-halo 4s ease-in-out infinite; }
+.am-star .am-swglow { opacity: 0; animation: am-swglow 4s ease-in-out infinite; }
+.am-star .am-tip--star { opacity: 0; animation: am-tip-star 8s cubic-bezier(.22,1,.36,1) infinite; }
+@keyframes am-spin { to { transform: rotate(90deg); } }
+@keyframes am-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(.72); } }
+@keyframes am-halo { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+@keyframes am-swglow { 0%, 100% { opacity: 0; } 50% { opacity: .5; } }
+@keyframes am-tip-star {
+  0%, 55% { opacity: 0; transform: scale(0) rotate(-45deg); }
+  62% { opacity: 1; transform: scale(1) rotate(0); }
+  74%, 100% { opacity: 0; transform: scale(.3) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-mark * { animation: none !important; }
+  .am-sheen .am-fill { opacity: 1; }
+  .am-sheen .am-outline, .am-sheen .am-band, .atlas-mark .am-tip { opacity: 0; }
+  .am-sheen .am-rev { stroke-dashoffset: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }

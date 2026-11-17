@@ -2,7 +2,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { PageLink } from './PageLink';
 import type { Page } from '../lib/router';
 import { Container, Rich } from './ui';
-import { LOGO_ATLAS } from '../lib/assets';
+import { AtlasMark } from './AtlasMark';
 import { CONTACT_EMAIL, MAPS_URL } from '../lib/constants';
 
 const SHEET: Record<Page, string> = { home: '01', services: '02', projects: '03', about: '04', contact: '05' };
@@ -39,9 +39,7 @@ export const Footer = ({ currentPage }: { currentPage: Page }) => {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <PageLink to="home" className="inline-flex items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper p-1.5">
-                <img src={LOGO_ATLAS} alt="" className="h-full w-full object-contain" />
-              </span>
+              <AtlasMark tone="dark" motion="starlight" className="h-14 w-auto shrink-0" />
               <span className="display text-2xl">Atlas Proje</span>
             </PageLink>
             <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-paper/65">{t('footer.brand_desc')}</p>

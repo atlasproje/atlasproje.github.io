@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { PageLink } from './PageLink';
 import type { Page } from '../lib/router';
 import { StarGlyph } from './ui';
-import { LOGO_ATLAS } from '../lib/assets';
+import { AtlasMark } from './AtlasMark';
 
 interface HeaderProps {
   currentPage: Page;
@@ -68,11 +68,7 @@ export const Header = ({ currentPage }: HeaderProps) => {
       >
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
           <PageLink to="home" className="group flex items-center gap-3" aria-label="Atlas Proje">
-            <img
-              src={LOGO_ATLAS}
-              alt=""
-              className="h-9 w-9 object-contain transition-transform duration-[1.2s] ease-out-soft group-hover:rotate-[45deg]"
-            />
+            <AtlasMark motion="sheen" className="h-9 w-auto shrink-0 transition-transform duration-700 ease-out-soft group-hover:-translate-y-0.5" />
             <span className="flex flex-col leading-none">
               <span className="display text-[1.35rem] tracking-[-0.02em] text-navy">Atlas Proje</span>
               <span className="eyebrow mt-1 hidden text-[0.6rem] text-ink-soft sm:block">{t('logo.sub')}</span>

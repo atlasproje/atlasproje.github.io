@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -3 392 392">
+  <style>.a{fill:#001B3A}.g{fill:#BE9658}@media (prefers-color-scheme:dark){.a{fill:#FFFFFF}.g{fill:#C9A465}}</style>
+  <defs>
+    <path id="s" d="M419 177C364 138 283 163 230 186C175 207 113 277 53 314L170 314C143 311 139 275 156 258C182 231 211 213 241 195C284 174 332 157 384 165C400 168 412 174 419 177Z"/>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="461" height="400">
+      <rect width="461" height="400" fill="#fff"/>
+      <use href="#s" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path class="a" mask="url(#m)" d="M232 72L114 270L119 270L217 115L303 257C318 284 318 300 302 313L401 313C378 306 362 293 351 274Z"/>
+  <use class="g" href="#s"/>
+</svg>
