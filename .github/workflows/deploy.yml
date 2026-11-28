@@ -1,17 +1,19 @@
-name: Deploy to GitHub Pages
+name: Redirect GitHub Pages to atlas-proje.com
 
+# The real site is deployed by Cloudflare (see wrangler.jsonc) at https://atlas-proje.com.
+# atlasproje.github.io now only forwards visitors there, keeping the path, so old
+# links (including the old #/services style) keep working and there is no duplicate copy.
 on:
   push:
     branches: [ "main" ]
+    paths: [ ".github/workflows/deploy.yml" ]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment
 concurrency:
   group: "pages"
   cancel-in-progress: true
@@ -23,28 +25,29 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: yarn
-
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-
-      - name: Build
-        env:
-          VITE_CONTACT_FORM_URL: ${{ secrets.VITE_CONTACT_FORM_URL }}
-          VITE_CONTACT_FORM_TOKEN: ${{ secrets.VITE_CONTACT_FORM_TOKEN }}
-        run: yarn build
+      - name: Build redirect site
+        run: |
+          mkdir -p redirect
+          cat > redirect/index.html <<'EOF'
+          <!doctype html>
+          <html lang="tr">
+          <head>
+            <meta charset="utf-8" />
+            <title>Atlas Proje: atlas-proje.com</title>
+            <link rel="canonical" href="https://atlas-proje.com/" />
+            <meta name="robots" content="noindex" />
+            <meta http-equiv="refresh" content="0; url=https://atlas-proje.com/" />
+            <script>location.replace('https://atlas-proje.com' + location.pathname + location.search + location.hash);</script>
+          </head>
+          <body><p>Taşındık / We moved: <a href="https://atlas-proje.com/">atlas-proje.com</a></p></body>
+          </html>
+          EOF
+          cp redirect/index.html redirect/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './redirect'
 
       - name: Deploy to GitHub Pages
         id: deployment
