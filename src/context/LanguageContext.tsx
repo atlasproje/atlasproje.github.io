@@ -1,6 +1,7 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { translations } from '../types/i18n';
 import type { Language, TranslationDict } from '../types/i18n';
+import { useRouter } from '../lib/router';
 
 
 interface LanguageContextType {
@@ -11,15 +12,19 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+// The language comes from the URL (/ = Turkish, /en = English), so every
+// language version has its own address that search engines can index.
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    const saved = localStorage.getItem('lang');
-    return (saved === 'en' || saved === 'tr') ? saved : 'tr';
-  });
+  const { route, navigate } = useRouter();
+  const language = route.lang;
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem('lang', lang);
+    try {
+      localStorage.setItem('lang', lang);
+    } catch {
+      /* storage blocked */
+    }
+    navigate({ ...route, lang });
   };
 
   const t = (key: keyof TranslationDict): string => {

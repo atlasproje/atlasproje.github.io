@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PageLink } from './PageLink';
+import { hrefFor, useRouter } from '../lib/router';
 import type { Page } from '../lib/router';
 import { StarGlyph } from './ui';
 import { AtlasMark } from './AtlasMark';
@@ -11,18 +12,24 @@ interface HeaderProps {
 
 const LanguageToggle = ({ className = '' }: { className?: string }) => {
   const { language, setLanguage } = useLanguage();
+  const { route } = useRouter();
   return (
     <div className={`eyebrow flex items-center gap-1.5 ${className}`}>
       {(['tr', 'en'] as const).map((lang, i) => (
         <span key={lang} className="flex items-center gap-1.5">
           {i > 0 && <span aria-hidden className="opacity-40">/</span>}
-          <button
-            onClick={() => setLanguage(lang)}
-            aria-pressed={language === lang}
+          <a
+            href={hrefFor(route.page, lang)}
+            hrefLang={lang}
+            onClick={(e) => {
+              e.preventDefault();
+              setLanguage(lang);
+            }}
+            aria-current={language === lang ? 'true' : undefined}
             className={`transition-colors ${language === lang ? 'text-current' : 'opacity-45 hover:opacity-100'}`}
           >
             {lang.toUpperCase()}
-          </button>
+          </a>
         </span>
       ))}
     </div>
