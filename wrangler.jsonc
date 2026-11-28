@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static-assets deploy config.
+  // "name" must match the project name in the Cloudflare dashboard.
+  "name": "atlasproje-github-io",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // Vite build output
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
