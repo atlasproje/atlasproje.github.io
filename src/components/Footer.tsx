@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, MAPS_URL } from '../lib/constants';
 const SHEET: Record<Page, string> = { home: '01', services: '02', projects: '03', about: '04', contact: '05' };
 
 export const Footer = ({ currentPage }: { currentPage: Page }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const pages: { id: Page; label: string }[] = [
     { id: 'home', label: t('nav.home') },
@@ -55,6 +55,15 @@ export const Footer = ({ currentPage }: { currentPage: Page }) => {
                   </PageLink>
                 </li>
               ))}
+              <li>
+                {/* Free engineering calculators at app.atlas-proje.com (a crawlable link also tells Google it belongs to us) */}
+                <a
+                  href={language === 'en' ? 'https://app.atlas-proje.com/?lang=en' : 'https://app.atlas-proje.com/'}
+                  className="u-grow text-[0.95rem] text-paper/80 hover:text-paper"
+                >
+                  {t('footer.tools')} ↗
+                </a>
+              </li>
             </ul>
           </nav>
 

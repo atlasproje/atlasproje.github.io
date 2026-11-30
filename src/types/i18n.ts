@@ -297,6 +297,7 @@ export interface TranslationDict {
   'nav.menu': string;
   'nav.close': string;
   'footer.top': string;
+  'footer.tools': string;
   'footer.sheet': string;
   'footer.drawn': string;
   'footer.scale': string;
@@ -602,6 +603,7 @@ export const translations: Record<Language, TranslationDict> = {
     'nav.menu': 'Menü',
     'nav.close': 'Kapat',
     'footer.top': 'Başa dön',
+    'footer.tools': 'Mühendislik Araçları',
     'footer.sheet': 'Levha',
     'footer.drawn': 'Çizen',
     'footer.scale': 'Ölçek',
@@ -902,6 +904,7 @@ export const translations: Record<Language, TranslationDict> = {
     'nav.menu': 'Menu',
     'nav.close': 'Close',
     'footer.top': 'Back to top',
+    'footer.tools': 'Engineering Tools',
     'footer.sheet': 'Sheet',
     'footer.drawn': 'Drawn',
     'footer.scale': 'Scale',

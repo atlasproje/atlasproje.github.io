@@ -1,0 +1,20 @@
+# Atlas Proje
+
+> Atlas Proje is an engineering and technology firm founded in Adana, Türkiye in 2006 (Atlas Proje Müşavirlik Mühendislik İnşaat Taahhüt Ticaret Ltd. Şti.). It combines mechanical & MEP engineering experience with software, data science and AI for businesses.
+
+Office: Reşatbey Mah. 62010 Sokak No:32 Erçin Apt. Kat:2 D:6, Seyhan / Adana, Türkiye · Monday–Friday 09:00–18:00
+
+## Company website (Turkish at /, English under /en)
+
+- [Home / Ana Sayfa](https://atlas-proje.com/): who we are, in Turkish ([English](https://atlas-proje.com/en))
+- [Services / Hizmetler](https://atlas-proje.com/hizmetler): AI workflow automation, data science & forecasting, in-house software training, mechanical & MEP design (HVAC, fire protection, plumbing) ([English](https://atlas-proje.com/en/services))
+- [Projects / Projeler](https://atlas-proje.com/projeler): case studies such as demand planning, quality assistant, invoice approval automation, experiment design, document extraction ([English](https://atlas-proje.com/en/projects))
+- [About / Hakkımızda](https://atlas-proje.com/hakkimizda) ([English](https://atlas-proje.com/en/about))
+- [Contact / İletişim](https://atlas-proje.com/iletisim) ([English](https://atlas-proje.com/en/contact))
+
+## Free engineering calculators (app.atlas-proje.com)
+
+52 free bilingual (TR/EN) engineering calculators and reference libraries: piping and pressure loss, HVAC and psychrometrics, heat transfer, pumps and fans, fire protection, strength of materials, fasteners and engineering standards.
+
+- [Atlas Proje Engineering Suite](https://app.atlas-proje.com/) ([English](https://app.atlas-proje.com/?lang=en))
+- Every calculator can be run by URL, no API key needed. Append `&format=md` for a Markdown answer. Full index and parameters: [app.atlas-proje.com/llms.txt](https://app.atlas-proje.com/llms.txt), [llms-full.txt](https://app.atlas-proje.com/llms-full.txt)
