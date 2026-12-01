@@ -33,8 +33,9 @@ const Field = ({ id, label, required, children }: { id: string; label: string; r
 );
 
 export const ContactForm = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [fields, setFields] = useState<FormFields>(EMPTY);
+  const [website, setWebsite] = useState('');
   const [touched, setTouched] = useState<Touched>(UNTOUCHED);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
@@ -76,32 +77,27 @@ export const ContactForm = () => {
 
     setStatus('sending');
 
-    const formUrl = import.meta.env.VITE_CONTACT_FORM_URL;
-
-    if (!formUrl) {
-      // Fallback: If no Google Apps Script Web App URL is configured, simulate success.
-      console.warn('Contact form URL (VITE_CONTACT_FORM_URL) not set. Simulating form submission.');
-      setTimeout(reset, 1500);
-      return;
-    }
+    const envUrl = import.meta.env.VITE_CONTACT_FORM_URL || '';
+    const formUrl = envUrl && !envUrl.includes('script.google.com') ? envUrl : 'https://app.atlas-proje.com/api/contact';
 
     try {
-      // Using mode: 'no-cors' is necessary for Google Apps Script Web Apps.
-      // Google redirects the POST request to script.googleusercontent.com,
-      // which causes CORS blocks on standard mode: 'cors' requests in the browser,
-      // even if the script returns CORS headers. no-cors allows the submission to succeed.
-      const token = import.meta.env.VITE_CONTACT_FORM_TOKEN || '';
-      await fetch(formUrl, {
+      const res = await fetch(formUrl, {
         method: 'POST',
-        mode: 'no-cors',
+        mode: 'cors',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           ...fields,
-          token: token,
+          website,
+          lang: language,
         }),
       });
+      if (!res.ok) {
+        setStatus('error');
+        return;
+      }
+      setWebsite('');
       reset();
     } catch (err) {
       console.error('Error submitting contact form', err);
@@ -139,6 +135,17 @@ export const ContactForm = () => {
       </div>
 
       <form onSubmit={handleSubmit} className="mt-10 space-y-8" noValidate>
+        {/* Invisible honeypot against automated spam */}
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="grid gap-8 sm:grid-cols-2">
           <Field id="firstName" label={t('cnt.fname_lbl')} required>
             <input type="text" autoComplete="given-name" placeholder={t('cnt.fname_ph')} required {...common('firstName')} />

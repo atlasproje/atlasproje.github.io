@@ -23,6 +23,25 @@ function App() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
   }, [page, lang]);
 
+  // Cookie-free lightweight pageview beacon to Atlas Stats (via app.atlas-proje.com/api/collect)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.location.hostname.endsWith('atlas-proje.com')) return;
+    try {
+      const payload = JSON.stringify({
+        path: window.location.pathname || '/',
+        referrer: document.referrer || '',
+        lang
+      });
+      const url = 'https://app.atlas-proje.com/api/collect';
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([payload], { type: 'text/plain' }));
+      } else {
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(() => {});
+      }
+    } catch {}
+  }, [page, lang]);
+
   return (
     <div className="flex min-h-screen flex-col">
       <SvgDefs />
