@@ -28,10 +28,15 @@ function App() {
     if (typeof window === 'undefined') return;
     if (!window.location.hostname.endsWith('atlas-proje.com')) return;
     try {
+      const sp = new URLSearchParams(window.location.search);
+      const utmSrc = sp.get('utm_source') || '';
+      const utmCamp = sp.get('utm_campaign') || '';
+      const utm = utmCamp ? `${utmSrc || 'direct'}/${utmCamp}` : utmSrc;
       const payload = JSON.stringify({
         path: window.location.pathname || '/',
         referrer: document.referrer || '',
-        lang
+        lang,
+        utm
       });
       const url = 'https://app.atlas-proje.com/api/collect';
       if (navigator.sendBeacon) {
